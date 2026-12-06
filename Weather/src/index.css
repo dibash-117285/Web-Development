@@ -1,0 +1,89 @@
+:root {
+  --bg: #eef3f7;
+  --surface: #ffffff;
+  --text: #14232f;
+  --muted: #5b6b78;
+  --accent: #1f6f8b;
+  --accent-text: #ffffff;
+  --border: #cfdbe4;
+  --danger: #b3261e;
+  --success: #1e7a45;
+}
+[data-theme="dark"] {
+  --bg: #0f1a22;
+  --surface: #17262f;
+  --text: #e8f0f5;
+  --muted: #9bb0bf;
+  --accent: #6cc4e0;
+  --accent-text: #0f1a22;
+  --border: #2a3d49;
+  --danger: #ff8a80;
+  --success: #6fd49a;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.navbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; margin-right: auto; }
+.navbar nav { display: flex; gap: 0.25rem; }
+.navbar nav a {
+  color: var(--text); text-decoration: none;
+  padding: 0.4rem 0.8rem; border-radius: 6px;
+}
+.navbar nav a.active { background: var(--accent); color: var(--accent-text); }
+
+.page { max-width: 640px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1 { margin-top: 0; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 1.5rem; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+.controls .field { margin-bottom: 0; }
+label { font-weight: 600; }
+select, input, textarea {
+  font: inherit; padding: 0.55rem 0.7rem; min-width: 12rem;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text);
+}
+.form input, .form textarea { width: 100%; }
+
+.btn {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.55rem 1rem; border-radius: 6px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-text);
+}
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--border); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+}
+.card h2 { margin: 0; }
+.muted { color: var(--muted); font-weight: 400; }
+.temp { font-size: clamp(3rem, 14vw, 5rem); font-weight: 700; margin: 0.5rem 0 0; line-height: 1; }
+.conditions { font-size: 1.25rem; margin: 0.25rem 0 1rem; }
+.stats { display: flex; gap: 2rem; margin: 0; }
+.stats dt { color: var(--muted); font-size: 0.9rem; }
+.stats dd { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.error { color: var(--danger); }
+.success { color: var(--success); font-weight: 600; }
+
+@media (max-width: 480px) {
+  .navbar { justify-content: center; }
+  .brand { margin-right: 0; width: 100%; text-align: center; }
+  select { width: 100%; }
+  .controls .field { width: 100%; }
+}
